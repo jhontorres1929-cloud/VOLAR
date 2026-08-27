@@ -1,0 +1,643 @@
+--==================================================
+-- TINCA HUB | ROBLOX STUDIO
+-- LocalScript -> StarterPlayer > StarterPlayerScripts
+--==================================================
+
+local Players = game:GetService("Players")
+local UIS = game:GetService("UserInputService")
+local RunService = game:GetService("RunService")
+
+local player = Players.LocalPlayer
+local KEY = "DOLLAR_7444"
+
+local speed = 15
+local jumpPower = 50
+local infJump = false
+local noclip = false
+local espEnabled = false
+local lowGravity = false
+local invisible = false
+local savedTP1 = nil
+local savedTP2 = nil
+local normalGravity = workspace.Gravity
+
+local gui = Instance.new("ScreenGui")
+gui.Name = "TINCA"
+gui.ResetOnSpawn = false
+gui.Parent = player:WaitForChild("PlayerGui")
+
+--==================================================
+-- INTRO: TODA LA PANTALLA
+--==================================================
+
+local intro = Instance.new("Frame")
+intro.Size = UDim2.fromScale(1,1)
+intro.Position = UDim2.fromScale(0,0)
+intro.BackgroundColor3 = Color3.fromRGB(0,0,0)
+intro.BorderSizePixel = 0
+intro.ZIndex = 9999
+intro.Parent = gui
+
+local introText = Instance.new("TextLabel")
+introText.Size = UDim2.fromScale(1,1)
+introText.BackgroundTransparency = 1
+introText.Text = "UNIVERSAL SCRIPT"
+introText.TextColor3 = Color3.fromRGB(0,210,255)
+introText.TextSize = 40
+introText.Font = Enum.Font.GothamBlack
+introText.TextXAlignment = Enum.TextXAlignment.Center
+introText.TextYAlignment = Enum.TextYAlignment.Center
+introText.ZIndex = 10000
+introText.Parent = intro
+
+task.wait(5)
+intro:Destroy()
+
+--==================================================
+-- KEY
+--==================================================
+
+local keyFrame = Instance.new("Frame")
+keyFrame.Size = UDim2.fromOffset(260,175)
+keyFrame.Position = UDim2.new(.5,-130,.5,-87)
+keyFrame.BackgroundColor3 = Color3.fromRGB(5,5,8)
+keyFrame.Parent = gui
+
+local kc = Instance.new("UICorner")
+kc.CornerRadius = UDim.new(0,20)
+kc.Parent = keyFrame
+
+local ks = Instance.new("UIStroke")
+ks.Color = Color3.fromRGB(0,210,255)
+ks.Thickness = 2
+ks.Parent = keyFrame
+
+local keyTitle = Instance.new("TextLabel")
+keyTitle.Size = UDim2.new(1,0,0,45)
+keyTitle.BackgroundTransparency = 1
+keyTitle.Text = "KEY"
+keyTitle.TextColor3 = Color3.fromRGB(0,210,255)
+keyTitle.TextSize = 27
+keyTitle.Font = Enum.Font.GothamBlack
+keyTitle.Parent = keyFrame
+
+local keyBox = Instance.new("TextBox")
+keyBox.Size = UDim2.new(1,-30,0,35)
+keyBox.Position = UDim2.fromOffset(15,50)
+keyBox.PlaceholderText = "ENTER KEY"
+keyBox.Text = ""
+keyBox.TextColor3 = Color3.new(1,1,1)
+keyBox.BackgroundColor3 = Color3.fromRGB(15,15,20)
+keyBox.Parent = keyFrame
+
+local verify = Instance.new("TextButton")
+verify.Size = UDim2.new(1,-30,0,35)
+verify.Position = UDim2.fromOffset(15,95)
+verify.Text = "VERIFY"
+verify.TextColor3 = Color3.new(1,1,1)
+verify.BackgroundColor3 = Color3.fromRGB(0,100,150)
+verify.Font = Enum.Font.GothamBold
+verify.Parent = keyFrame
+
+local msg = Instance.new("TextLabel")
+msg.Size = UDim2.new(1,0,0,25)
+msg.Position = UDim2.fromOffset(0,140)
+msg.BackgroundTransparency = 1
+msg.Text = ""
+msg.TextColor3 = Color3.fromRGB(255,60,60)
+msg.Parent = keyFrame
+
+--==================================================
+-- HUB
+--==================================================
+
+local function createHub()
+
+	keyFrame:Destroy()
+
+	local main = Instance.new("Frame")
+	main.Size = UDim2.fromOffset(400,240)
+	main.Position = UDim2.new(.5,-200,.5,-120)
+	main.BackgroundColor3 = Color3.fromRGB(5,5,8)
+	main.Parent = gui
+
+	local corner = Instance.new("UICorner")
+	corner.CornerRadius = UDim.new(0,28)
+	corner.Parent = main
+
+	local stroke = Instance.new("UIStroke")
+	stroke.Color = Color3.fromRGB(0,210,255)
+	stroke.Thickness = 2
+	stroke.Parent = main
+
+	-- TITULO
+	local title = Instance.new("TextLabel")
+	title.Size = UDim2.fromOffset(120,35)
+	title.Position = UDim2.fromOffset(12,5)
+	title.BackgroundTransparency = 1
+	title.Text = "TINCA"
+	title.TextColor3 = Color3.fromRGB(0,210,255)
+	title.TextSize = 26
+	title.Font = Enum.Font.GothamBlack
+	title.Parent = main
+
+	-- CIRCULO _
+	local minimize = Instance.new("TextButton")
+	minimize.Size = UDim2.fromOffset(30,30)
+	minimize.Position = UDim2.new(1,-68,0,6)
+	minimize.Text = "_"
+	minimize.TextColor3 = Color3.fromRGB(0,210,255)
+	minimize.TextSize = 16
+	minimize.BackgroundColor3 = Color3.fromRGB(5,5,8)
+	minimize.Parent = main
+
+	local minCorner = Instance.new("UICorner")
+	minCorner.CornerRadius = UDim.new(1,0)
+	minCorner.Parent = minimize
+
+	-- CIRCULO X
+	local close = Instance.new("TextButton")
+	close.Size = UDim2.fromOffset(30,30)
+	close.Position = UDim2.new(1,-34,0,6)
+	close.Text = "X"
+	close.TextColor3 = Color3.new(1,1,1)
+	close.TextSize = 12
+	close.BackgroundColor3 = Color3.fromRGB(5,5,8)
+	close.Parent = main
+
+	local closeCorner = Instance.new("UICorner")
+	closeCorner.CornerRadius = UDim.new(1,0)
+	closeCorner.Parent = close
+
+	-- BOTON FLOTANTE
+	local open = Instance.new("TextButton")
+	open.Size = UDim2.fromOffset(55,55)
+	open.Position = UDim2.fromOffset(15,150)
+	open.Text = "T"
+	open.TextColor3 = Color3.fromRGB(0,210,255)
+	open.TextSize = 24
+	open.Font = Enum.Font.GothamBlack
+	open.BackgroundColor3 = Color3.fromRGB(5,5,8)
+	open.Visible = false
+	open.Parent = gui
+
+	local oc = Instance.new("UICorner")
+	oc.CornerRadius = UDim.new(1,0)
+	oc.Parent = open
+
+	minimize.MouseButton1Click:Connect(function()
+		main.Visible = false
+		open.Visible = true
+	end)
+
+	open.MouseButton1Click:Connect(function()
+		main.Visible = true
+		open.Visible = false
+	end)
+
+	close.MouseButton1Click:Connect(function()
+		gui:Destroy()
+	end)
+
+	--================================================
+	-- ARRASTRAR
+	--================================================
+
+	local dragging = false
+	local dragStart
+	local startPos
+
+	title.InputBegan:Connect(function(input)
+		if input.UserInputType == Enum.UserInputType.MouseButton1
+			or input.UserInputType == Enum.UserInputType.Touch then
+
+			dragging = true
+			dragStart = input.Position
+			startPos = main.Position
+		end
+	end)
+
+	UIS.InputChanged:Connect(function(input)
+
+		if dragging and (
+			input.UserInputType == Enum.UserInputType.MouseMovement
+			or input.UserInputType == Enum.UserInputType.Touch
+		) then
+
+			local delta = input.Position - dragStart
+
+			main.Position = UDim2.new(
+				startPos.X.Scale,
+				startPos.X.Offset + delta.X,
+				startPos.Y.Scale,
+				startPos.Y.Offset + delta.Y
+			)
+		end
+	end)
+
+	UIS.InputEnded:Connect(function(input)
+
+		if input.UserInputType == Enum.UserInputType.MouseButton1
+			or input.UserInputType == Enum.UserInputType.Touch then
+
+			dragging = false
+		end
+	end)
+
+	--================================================
+	-- BOTONES
+	--================================================
+
+	local function button(text,x,y)
+
+		local b = Instance.new("TextButton")
+		b.Size = UDim2.fromOffset(115,42)
+		b.Position = UDim2.fromOffset(x,y)
+		b.BackgroundColor3 = Color3.fromRGB(10,10,15)
+		b.Text = text
+		b.TextColor3 = Color3.fromRGB(0,210,255)
+		b.TextSize = 10
+		b.Font = Enum.Font.GothamBold
+		b.Parent = main
+
+		local c = Instance.new("UICorner")
+		c.CornerRadius = UDim.new(1,0)
+		c.Parent = b
+
+		local s = Instance.new("UIStroke")
+		s.Color = Color3.fromRGB(255,255,255)
+		s.Parent = b
+
+		return b
+	end
+
+	local speedB = button("SPEED 15",10,45)
+	local jumpB = button("JUMP 50",142,45)
+	local infB = button("INF JUMP OFF",274,45)
+
+	local impulseB = button("IMPULSO 100",10,92)
+	local noclipB = button("NOCLIP OFF",142,92)
+	local espB = button("ESP OFF",274,92)
+
+	local tpB = button("TP PLAYER",10,139)
+	local gravityB = button("LOW GRAV",142,139)
+	local invisibleB = button("INVISIBLE",274,139)
+
+	local tp1B = button("TP 1",10,186)
+	local tp2B = button("TP 2",142,186)
+	local resetB = button("RESET",274,186)
+
+	--================================================
+	-- SPEED 15-200
+	--================================================
+
+	speedB.MouseButton1Click:Connect(function()
+
+		speed += 10
+
+		if speed > 200 then
+			speed = 15
+		end
+
+		local char = player.Character
+		local hum = char and char:FindFirstChildOfClass("Humanoid")
+
+		if hum then
+			hum.WalkSpeed = speed
+		end
+
+		speedB.Text = "SPEED "..speed
+	end)
+
+	--================================================
+	-- JUMP 50-200
+	--================================================
+
+	jumpB.MouseButton1Click:Connect(function()
+
+		jumpPower += 10
+
+		if jumpPower > 200 then
+			jumpPower = 50
+		end
+
+		local char = player.Character
+		local hum = char and char:FindFirstChildOfClass("Humanoid")
+
+		if hum then
+			hum.UseJumpPower = true
+			hum.JumpPower = jumpPower
+		end
+
+		jumpB.Text = "JUMP "..jumpPower
+	end)
+
+	--================================================
+	-- INF JUMP
+	--================================================
+
+	infB.MouseButton1Click:Connect(function()
+
+		infJump = not infJump
+		infB.Text = "INF JUMP "..(infJump and "ON" or "OFF")
+	end)
+
+	UIS.JumpRequest:Connect(function()
+
+		if infJump then
+
+			local char = player.Character
+			local hum = char and char:FindFirstChildOfClass("Humanoid")
+
+			if hum then
+				hum:ChangeState(Enum.HumanoidStateType.Jumping)
+			end
+		end
+	end)
+
+	--================================================
+	-- IMPULSO 100 + 100
+	--================================================
+
+	impulseB.MouseButton1Click:Connect(function()
+
+		local char = player.Character
+		local root = char and char:FindFirstChild("HumanoidRootPart")
+
+		if root then
+
+			local camera = workspace.CurrentCamera
+			local forward = camera.CFrame.LookVector
+
+			root.AssemblyLinearVelocity =
+				(forward * 100) + Vector3.new(0,100,0)
+		end
+	end)
+
+	--================================================
+	-- NOCLIP
+	--================================================
+
+	noclipB.MouseButton1Click:Connect(function()
+
+		noclip = not noclip
+		noclipB.Text = "NOCLIP "..(noclip and "ON" or "OFF")
+	end)
+
+	RunService.Stepped:Connect(function()
+
+		if noclip then
+
+			local char = player.Character
+
+			if char then
+
+				for _,v in ipairs(char:GetDescendants()) do
+
+					if v:IsA("BasePart") then
+						v.CanCollide = false
+					end
+				end
+			end
+		end
+	end)
+
+	--================================================
+	-- ESP
+	--================================================
+
+	local function updateESP()
+
+		for _,plr in ipairs(Players:GetPlayers()) do
+
+			if plr ~= player and plr.Character then
+
+				local old = plr.Character:FindFirstChild("TINCA_ESP")
+
+				if espEnabled and not old then
+
+					local h = Instance.new("Highlight")
+					h.Name = "TINCA_ESP"
+					h.FillColor = Color3.fromRGB(0,210,255)
+					h.OutlineColor = Color3.new(1,1,1)
+					h.FillTransparency = .55
+					h.DepthMode = Enum.HighlightDepthMode.AlwaysOnTop
+					h.Parent = plr.Character
+
+				elseif not espEnabled and old then
+					old:Destroy()
+				end
+			end
+		end
+	end
+
+	espB.MouseButton1Click:Connect(function()
+
+		espEnabled = not espEnabled
+		updateESP()
+
+		espB.Text = "ESP "..(espEnabled and "ON" or "OFF")
+	end)
+
+	Players.PlayerAdded:Connect(function(plr)
+
+		plr.CharacterAdded:Connect(function()
+			task.wait(1)
+			updateESP()
+		end)
+	end)
+
+	--================================================
+	-- TP PLAYER
+	--================================================
+
+	tpB.MouseButton1Click:Connect(function()
+
+		local list = Instance.new("ScrollingFrame")
+		list.Size = UDim2.fromOffset(220,210)
+		list.Position = UDim2.new(.5,-110,.5,-105)
+		list.BackgroundColor3 = Color3.fromRGB(5,5,8)
+		list.ScrollBarThickness = 5
+		list.Parent = gui
+
+		local c = Instance.new("UICorner")
+		c.CornerRadius = UDim.new(0,18)
+		c.Parent = list
+
+		local layout = Instance.new("UIListLayout")
+		layout.Padding = UDim.new(0,5)
+		layout.Parent = list
+
+		for _,plr in ipairs(Players:GetPlayers()) do
+
+			if plr ~= player then
+
+				local p = Instance.new("TextButton")
+				p.Size = UDim2.new(1,-10,0,32)
+				p.Text = plr.Name
+				p.TextColor3 = Color3.new(1,1,1)
+				p.BackgroundColor3 = Color3.fromRGB(15,15,20)
+				p.Parent = list
+
+				p.MouseButton1Click:Connect(function()
+
+					local char = player.Character
+					local target = plr.Character
+
+					local root =
+						char and char:FindFirstChild("HumanoidRootPart")
+
+					local targetRoot =
+						target and target:FindFirstChild("HumanoidRootPart")
+
+					if root and targetRoot then
+						root.CFrame =
+							targetRoot.CFrame + Vector3.new(0,3,0)
+					end
+
+					list:Destroy()
+				end)
+			end
+		end
+	end)
+
+	--================================================
+	-- TP 1
+	--================================================
+
+	tp1B.MouseButton1Click:Connect(function()
+
+		local char = player.Character
+		local root = char and char:FindFirstChild("HumanoidRootPart")
+
+		if root then
+
+			if savedTP1 == nil then
+				savedTP1 = root.CFrame
+				tp1B.Text = "TP1 ✓"
+			else
+				root.CFrame = savedTP1
+				tp1B.Text = "TP 1"
+			end
+		end
+	end)
+
+	--================================================
+	-- TP 2
+	--================================================
+
+	tp2B.MouseButton1Click:Connect(function()
+
+		local char = player.Character
+		local root = char and char:FindFirstChild("HumanoidRootPart")
+
+		if root then
+
+			if savedTP2 == nil then
+				savedTP2 = root.CFrame
+				tp2B.Text = "TP2 ✓"
+			else
+				root.CFrame = savedTP2
+				tp2B.Text = "TP 2"
+			end
+		end
+	end)
+
+	--================================================
+	-- LOW GRAVITY
+	--================================================
+
+	gravityB.MouseButton1Click:Connect(function()
+
+		lowGravity = not lowGravity
+
+		workspace.Gravity =
+			lowGravity and 50 or normalGravity
+
+		gravityB.Text =
+			"LOW GRAV "..(lowGravity and "ON" or "OFF")
+	end)
+
+	--================================================
+	-- INVISIBLE 50%
+	--================================================
+
+	invisibleB.MouseButton1Click:Connect(function()
+
+		invisible = not invisible
+
+		local char = player.Character
+
+		if char then
+
+			for _,v in ipairs(char:GetDescendants()) do
+
+				if v:IsA("BasePart") or v:IsA("Decal") then
+					v.Transparency = invisible and .5 or 0
+				end
+			end
+		end
+
+		invisibleB.Text =
+			"INVISIBLE "..(invisible and "50%" or "OFF")
+	end)
+
+	--================================================
+	-- RESET
+	--================================================
+
+	resetB.MouseButton1Click:Connect(function()
+
+		speed = 15
+		jumpPower = 50
+		infJump = false
+		noclip = false
+		espEnabled = false
+		lowGravity = false
+		invisible = false
+		savedTP1 = nil
+		savedTP2 = nil
+
+		workspace.Gravity = normalGravity
+
+		local char = player.Character
+		local hum = char and char:FindFirstChildOfClass("Humanoid")
+
+		if hum then
+			hum.WalkSpeed = 15
+			hum.UseJumpPower = true
+			hum.JumpPower = 50
+		end
+
+		updateESP()
+
+		speedB.Text = "SPEED 15"
+		jumpB.Text = "JUMP 50"
+		infB.Text = "INF JUMP OFF"
+		noclipB.Text = "NOCLIP OFF"
+		espB.Text = "ESP OFF"
+		gravityB.Text = "LOW GRAV"
+		invisibleB.Text = "INVISIBLE"
+		tp1B.Text = "TP 1"
+		tp2B.Text = "TP 2"
+	end)
+end
+
+--==================================================
+-- VERIFICAR KEY
+--==================================================
+
+verify.MouseButton1Click:Connect(function()
+
+	if keyBox.Text == KEY then
+
+		msg.Text = "✓ KEY CORRECTA"
+		msg.TextColor3 = Color3.fromRGB(0,255,150)
+
+		task.wait(.4)
+		createHub()
+
+	else
+		msg.Text = "✕ KEY INCORRECTA"
+	end
+end)
